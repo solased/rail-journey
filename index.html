@@ -60,6 +60,7 @@ a{color:var(--accent)}footer{color:var(--muted);font-size:12px;margin-top:18px}
 .bar.static{cursor:default}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.agrid{grid-template-columns:1fr;gap:0}.bar{grid-template-columns:minmax(80px,110px) 1fr auto}}
 
+.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.9) saturate(.55)}
 </style>
 </head>
 <body>
@@ -76,7 +77,7 @@ a{color:var(--accent)}footer{color:var(--muted);font-size:12px;margin-top:18px}
  <aside class="side">
   <section class="panel section"><h2>Route explorer</h2><div class="controls"><input id="search" placeholder="Search railway name…"><select id="sort"><option value="longest">Longest first</option><option value="shortest">Shortest first</option><option value="dense">Most segments/km</option><option value="sparse">Fewest segments/km</option><option value="name">Name A–Z</option></select><select id="country" aria-label="Filter by country"></select></div><div class="hint" id="shown"></div><div class="list" id="routeList"></div><div class="detail" id="detail"></div></section>
   <section class="panel section"><h2>Collection highlights</h2><div class="grid2" id="highlights"></div></section>
-  <section class="panel section"><h2>About this map</h2><p class="hint">Route lengths are calculated from the coordinates in the supplied KML using great-circle distance between consecutive points. They describe the mapped geometry, not independently verified passenger mileage. Repeated or overlapping routes may be counted more than once.</p><p class="hint">Map tiles are supplied by OpenStreetMap and CARTO. Country figures are worked out by checking each route against Natural Earth borders (ferry crossings are assigned to the nearest coast or listed as open water), so they are estimates. An internet connection is required to display the basemap.</p></section>
+  <section class="panel section"><h2>About this map</h2><p class="hint">Route lengths are calculated from the coordinates in the supplied KML using great-circle distance between consecutive points. They describe the mapped geometry, not independently verified passenger mileage. Repeated or overlapping routes may be counted more than once.</p><p class="hint">Map tiles are supplied by OpenStreetMap. Country figures are worked out by checking each route against Natural Earth borders (ferry crossings are assigned to the nearest coast or listed as open water), so they are estimates. An internet connection is required to display the basemap.</p></section>
  </aside>
 </div>
 <section class="panel analysis" id="analysis"></section>
@@ -114,7 +115,7 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':
 
 $('longestKm').textContent=longest?fmt0(longest.length_km)+' km':'—';
 const map=L.map('map',{worldCopyJump:true}).setView([30,10],2);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'&copy; OpenStreetMap contributors &copy; CARTO'}).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
 const BASE={color:'#62d6b2',weight:3,opacity:.78},DIM={color:'#62d6b2',weight:2,opacity:.3},SEL={color:'#ffc857',weight:6,opacity:1};
 const grp=L.featureGroup().addTo(map),lyr={};
 routes.forEach(r=>{const l=L.geoJSON(r.feature,{style:BASE,onEachFeature:(f,p)=>{p.bindTooltip(escapeHtml(r.name),{sticky:true});p.on('click',e=>{L.DomEvent.stopPropagation(e);select(r,true);});}});lyr[r.feature_number]=l;grp.addLayer(l);});
