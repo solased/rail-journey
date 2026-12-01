@@ -24,4 +24,6 @@ Open `index.html` in a modern browser. An internet connection is needed for the 
 - Analysis section: distance and line count per country, by type, longest routes, and distance by year.
 - Country filter, random line picker (cycles through unseen lines first), and direct links such as `#route=154`.
 - `notes.js`: add a date, note or star rating to any line by its route number.
+- Hong Kong and Macau are merged into a single "China" category (together with mainland China).
+- A route can carry an `also_in` list in its properties (in `index.html` and `routes.geojson`) to make it appear under a country's filter even if its mapped geometry is not mostly there. `Luxembourg CFL Esch Audun le Tiche` is listed under France this way; its distance still counts as Luxembourg.
 - Country and type data are stored in each route's properties in `index.html` and `routes.geojson`. Country borders come from Natural Earth; they are estimates.
